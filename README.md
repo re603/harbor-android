@@ -1,8 +1,8 @@
 # Harbor - Local Share - Android
 
-Send files and folders between your Android phones and tablets and a Windows PC over your
-own Wi-Fi. Pair a device once; after that, files simply arrive. No account, no cloud, no
-questions.
+Send files and folders between your Android phones and tablets and your Windows PC, over
+your own Wi-Fi. Pair a device once; after that, files simply arrive. No account, no cloud,
+no questions.
 
 <p align="center">
   <img src="docs/home.png" width="30%" alt="The Harbor home screen: paired computers, the send buttons, and recent transfers">
@@ -10,9 +10,9 @@ questions.
   <img src="docs/dark.png" width="30%" alt="The same screen in dark mode">
 </p>
 
-This is the Android app. It works together with
-[Harbor for Windows](https://github.com/re603/harbor-windows), and between two Android
-devices.
+This is the Android app. Use it together with
+[Harbor for Windows](https://github.com/re603/harbor-windows) on your PC, or with Harbor
+on a second Android device.
 
 ## Install
 
@@ -22,100 +22,58 @@ devices.
 3. If Play Protect says it does not know the developer, choose "Install anyway". This
    appears for any app that does not come from the Play Store.
 4. Install [Harbor for Windows](https://github.com/re603/harbor-windows) on your PC, or
-   Harbor on a second Android device.
+   Harbor on your other Android device.
 
 Needs Android 10 or newer.
 
-## Pair once
+## Pair a device, once
 
 <p align="center">
   <img src="docs/pair.png" width="30%" alt="A computer asking to pair, with Decline and Accept">
 </p>
 
-Put both devices on the same network and open Harbor on both. Pick the other device under
-"Add device" on either one, then tap **Accept** on the other. A request also reaches a
-device whose app is closed, as a notification.
+1. Connect both devices to the same network and open Harbor on both.
+2. On either one, pick the other device under **Add device**.
+3. Tap **Accept** on the other one.
 
-That is the only time anything asks. From then on, files from a paired device arrive
-without a question, and a device that is not paired cannot send anything.
+This is the only time anything asks. From now on files from that device arrive on their
+own, and a device you have not paired cannot send you anything.
 
-## Send
+## Send files
 
 <p align="center">
   <img src="docs/share.png" width="30%" alt="The share card listing the paired devices">
 </p>
 
-- **Share from any app.** Choose Harbor in the share sheet and pick a device, or all of
-  them. Paired devices also appear directly in the share sheet.
-- **From Harbor itself.** Open the app and tap Photos, Files or Folder.
+- **From any app.** Tap Share, choose Harbor, and pick a device. Your paired devices also
+  appear directly in Android's share menu.
+- **From Harbor.** Open the app and tap **Photos**, **Files** or **Folder**.
 
-If the other device is not connected right now, the send waits and goes as soon as it is
-back.
+If you paired more than one device, you can send to one of them or to **All devices** at
+once. If a device is switched off or away right now, the files wait and go as soon as it
+is back.
 
-## Receive
+## Receive files
 
-Files from a paired device arrive in the `Download` folder without a question, also when
-the app is closed. A notification tells you what arrived.
+There is nothing to do. Files arrive in your **Download** folder, also when Harbor is
+closed, and a notification tells you what came in.
 
 ## Good to know
 
-- **Local network only.** Nothing leaves your Wi-Fi; everything after pairing is encrypted.
-- **No storage permission.** Received files are saved through the system's Downloads
-  collection, and sent files are the ones you pick or share.
+- **Always ready.** Harbor keeps running in the background and starts again after the
+  phone restarts, so you never have to open it first.
+- **Private.** Your files travel directly between your devices and are encrypted on the
+  way. Nothing goes through the internet or a server.
+- **Asks for very little.** Harbor does not need access to your storage: it only sees the
+  files you pick or share. The one thing it asks for is permission to show notifications,
+  and that is optional.
 
-## Permissions
+## If a device does not show up
 
-- Network and Wi-Fi state, multicast: finding and talking to the other device on the
-  local network.
-- Foreground service, run at startup: staying ready to receive in the background.
-- Notifications: "Received" and progress. Optional.
-
-## Build
-
-You need JDK 17 or newer and the Android SDK (platform 36). Point Gradle at the SDK with
-the `ANDROID_HOME` environment variable or a `local.properties` file (`sdk.dir=...`).
-
-    ./gradlew :app:assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
-    ./gradlew :app:assembleRelease      # minified; signed when keystore.properties exists
-    ./gradlew :app:testDebugUnitTest    # protocol and engine tests (plain JVM)
-
-To sign release builds, put a `keystore.properties` file next to `settings.gradle.kts`
-(it is ignored by git) with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
-
-Install on a connected device:
-
-    adb install -r app/build/outputs/apk/debug/app-debug.apk
-
-## How it is put together
-
-    app/src/main/java/io/github/re603/harbor/
-      core/      Crypto.kt, Wire.kt       key agreement, framing, encrypted records
-      engine/    Engine.kt, Models.kt,    listener, pairing, link, transfers, history
-                 Files.kt                 (plain JVM, no Android classes)
-      ui/        Compose screens, theme, icons
-      Harbor.kt            the one engine of the process, settings file
-      HarborService.kt     foreground service, start at boot, share shortcuts
-      SendService.kt       keeps access to shared files until they are sent
-      MediaFiles.kt        saving into Download, reading picked files and folders
-      Notifier.kt          notifications
-      MainActivity.kt      the app
-      ShareActivity.kt     the card shown when something is shared to Harbor
-    app/src/debug/         a stand-in PC for trying things without a computer (debug builds only)
-    app/src/test/          unit tests that play the PC side against the engine
-
-The phone listens on TCP and UDP port 45892; the PC always connects to the phone.
-
-## Trying it without a PC (debug builds)
-
-Debug builds contain a small stand-in PC that is driven with `adb`:
-
-    adb shell am broadcast -n io.github.re603.harbor/.DebugReceiver --es cmd pairui --es name "Office PC"
-    adb shell am broadcast -n io.github.re603.harbor/.DebugReceiver --es cmd link --es name "Office PC"
-    adb shell am broadcast -n io.github.re603.harbor/.DebugReceiver --es cmd receive --es name "Office PC" --es file "Photo.jpg" --ei kb 2000
-
-`pairui` asks to pair (tap Accept), `link` brings the PC "online"
-and collects whatever the phone sends, `receive` sends files to the phone. See
-`DebugReceiver.kt` for the rest. None of this is in release builds.
+- Make sure both devices are on the same network. Guest Wi-Fi often keeps devices apart
+  from each other, and Harbor cannot work there.
+- Open Harbor on both devices. A freshly installed app has to be started once before
+  other devices can find it.
 
 ## License
 
