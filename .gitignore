@@ -1,0 +1,25 @@
+# Local tool and editor settings
+.claude/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Machine-specific settings, signing keys and local secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.env
+
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
