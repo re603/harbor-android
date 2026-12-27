@@ -119,4 +119,6 @@ and collects whatever the phone sends, `receive` sends files to the phone. See
 
 ## License
 
-[MIT](LICENSE)
+Harbor is released under the [MIT license](LICENSE): you are free to use, change and
+share it, also commercially, as long as you keep the copyright notice and the license text
+with it. It comes without any warranty.
