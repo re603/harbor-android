@@ -18,6 +18,7 @@ import kotlin.concurrent.thread
  * cmd: probe (a PC looking for phones), pair (app must be open; Accept is pressed for you), pairui (you press Accept),
  *      link, unlink, receive (--ei count N --ei kb K --ez slow true --es file NAME --es folder NAME),
  *      forget (the fake PC unpairs).
+ * --es kind phone|tablet makes pair, pairui and probe show up as that kind of device instead of a PC.
  * Offers from the phone are pulled automatically while a link is up (--ez slow true to see progress,
  * --ez drop true to break them half way).
  */
@@ -26,6 +27,7 @@ class DebugReceiver : BroadcastReceiver() {
         val app = context.applicationContext
         val name = intent.getStringExtra("name") ?: "Office PC"
         val cmd = intent.getStringExtra("cmd") ?: return
+        val kind = intent.getStringExtra("kind") ?: "pc"
         val slow = intent.getBooleanExtra("slow", false)
         val drop = intent.getBooleanExtra("drop", false)
         val engine = Harbor.engine(app)
@@ -34,7 +36,7 @@ class DebugReceiver : BroadcastReceiver() {
             try {
                 when (cmd) {
                     "pair", "pairui" -> {
-                        val pc = FakePc("127.0.0.1", engine.boundPort, name = name)
+                        val pc = FakePc("127.0.0.1", engine.boundPort, name = name, kind = kind)
                         if (cmd == "pair") thread {
                             repeat(100) {
                                 if (engine.state.value.pairing?.step == PairStep.ASK) {
@@ -74,7 +76,7 @@ class DebugReceiver : BroadcastReceiver() {
                     }
                     "probe" -> repeat(8) {
                         // An unpaired PC that has its "Add device" screen open.
-                        FakePc("127.0.0.1", engine.boundPort, id = "0".repeat(31) + "1", name = name).info(pairing = true)
+                        FakePc("127.0.0.1", engine.boundPort, id = "0".repeat(31) + "1", name = name, kind = kind).info(pairing = true)
                         Thread.sleep(2000)
                     }
                     // Other devices to look for when there is no shared Wi-Fi (an emulator):

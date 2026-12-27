@@ -1,18 +1,17 @@
 # Harbor - Local Share - Android
 
-Send files and folders between your Android phones and tablets and your Windows PC, over
-your own Wi-Fi. Pair a device once; after that, files simply arrive. No account, no cloud,
-no questions.
+Harbor sends files and folders straight from one of your devices to another, over your
+own Wi-Fi: phone to phone, phone to tablet, and between any of them and a Windows PC. Pair
+two devices once; after that, files simply arrive. No account, no cloud, no questions.
 
 <p align="center">
-  <img src="docs/home.png" width="30%" alt="The Harbor home screen: paired computers, the send buttons, and recent transfers">
+  <img src="docs/home.png" width="30%" alt="The Harbor home screen: a paired PC and tablet, the send buttons, and recent transfers">
   <img src="docs/share.gif" width="26%" alt="Sharing a photo: pick a device, it is sent">
   <img src="docs/dark.png" width="30%" alt="The same screen in dark mode">
 </p>
 
-This is the Android app. Use it together with
-[Harbor for Windows](https://github.com/re603/harbor-windows) on your PC, or with Harbor
-on a second Android device.
+This is the Android app. Install it on every phone and tablet you want to share between.
+For a Windows PC there is [Harbor for Windows](https://github.com/re603/harbor-windows).
 
 ## Install
 
@@ -21,15 +20,15 @@ on a second Android device.
 2. Open the file and allow the install when Android asks.
 3. If Play Protect says it does not know the developer, choose "Install anyway". This
    appears for any app that does not come from the Play Store.
-4. Install [Harbor for Windows](https://github.com/re603/harbor-windows) on your PC, or
-   Harbor on your other Android device.
+4. Do the same on your other phone or tablet. On a PC, install
+   [Harbor for Windows](https://github.com/re603/harbor-windows) instead.
 
 Needs Android 10 or newer.
 
 ## Pair a device, once
 
 <p align="center">
-  <img src="docs/pair.png" width="30%" alt="A computer asking to pair, with Decline and Accept">
+  <img src="docs/pair.png" width="30%" alt="Another phone asking to pair, with Decline and Accept">
 </p>
 
 1. Connect both devices to the same network and open Harbor on both.
@@ -58,6 +57,12 @@ is back.
 There is nothing to do. Files arrive in your **Download** folder, also when Harbor is
 closed, and a notification tells you what came in.
 
+## No Wi-Fi? Use a hotspot
+
+Harbor does not need a router or the internet. Turn on the hotspot on one device and
+connect the other device to it: Harbor works exactly as it does on Wi-Fi, at full speed.
+The files go directly from one device to the other, so they use none of your mobile data.
+
 ## Good to know
 
 - **Always ready.** Harbor keeps running in the background and starts again after the
@@ -67,13 +72,6 @@ closed, and a notification tells you what came in.
 - **Asks for very little.** Harbor does not need access to your storage: it only sees the
   files you pick or share. The one thing it asks for is permission to show notifications,
   and that is optional.
-
-## If a device does not show up
-
-- Make sure both devices are on the same network. Guest Wi-Fi often keeps devices apart
-  from each other, and Harbor cannot work there.
-- Open Harbor on both devices. A freshly installed app has to be started once before
-  other devices can find it.
 
 ## License
 

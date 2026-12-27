@@ -20,6 +20,8 @@ class FakePc(
     private val port: Int,
     val id: String = Crypto.randomId(),
     var name: String = "Test PC",
+    /** "pc", "phone" or "tablet": how the phone shows this device. */
+    val kind: String = "pc",
 ) {
     var psk: ByteArray? = null
     var phoneId: String? = null
@@ -40,7 +42,7 @@ class FakePc(
     }
 
     private fun hello(want: String) =
-        JSONObject().put("harbor", 1).put("type", "hello").put("want", want).put("id", id).put("name", name)
+        JSONObject().put("harbor", 1).put("type", "hello").put("want", want).put("id", id).put("name", name).put("kind", kind)
 
     fun info(pairing: Boolean): JSONObject? = connect().use { s ->
         Wire.writePlain(s.getOutputStream(), hello("info").put("pairing", pairing))
